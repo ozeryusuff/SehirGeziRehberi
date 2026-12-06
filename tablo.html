@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="title_tablo">Ücretler ve Saatler - Malatya</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="tablo">
+
+  <header class="nav-kap">
+    <nav class="nav" aria-label="Menü">
+      <a class="logo" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12.6 6.6 17.4 11.4 24 12 17.4 12.6 12.6 17.4 12 24 11.4 17.4 6.6 12.6 0 12 6.6 11.4 11.4 6.6 12 0Z"/></svg>MALATYA</a>
+      <ul class="nav-linkler" id="menu">
+        <li><a href="index.html" data-i18n="navListe">Gezilecek Yerler</a></li>
+        <li><a href="oneri.html" data-i18n="navForm">Mekan Öner</a></li>
+        <li><a href="tablo.html" aria-current="page" data-i18n="navTablo">Ücretler & Saatler</a></li>
+      </ul>
+      <div class="dil-sec" role="group" aria-label="Dil / Language">
+        <button type="button" data-dil="tr">TR</button>
+        <button type="button" data-dil="en">EN</button>
+      </div>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" data-i18n-aria="menu"><span></span><span></span></button>
+    </nav>
+  </header>
+
+  <main class="bolum kap">
+    <div class="bolum-baslik reveal" style="margin-top:2rem">
+      <span class="etiket" data-i18n="tabloEtiket">Giriş ücretleri ve saatleri</span>
+      <h1 data-i18n="tabloBaslik">Tüm mekanlar tek bakışta</h1>
+      <p data-i18n="tabloAciklama"></p>
+    </div>
+
+    <div class="ozetler">
+      <div class="kabuk reveal"><div class="kabuk-ic"><strong id="ozet-toplam">0</strong><span data-i18n="ozetToplam">Toplam mekan</span></div></div>
+      <div class="kabuk reveal" style="--gecikme:90ms"><div class="kabuk-ic"><strong id="ozet-ucretsiz">0</strong><span data-i18n="ozetUcretsiz">Ücretsiz mekan</span></div></div>
+      <div class="kabuk reveal" style="--gecikme:180ms"><div class="kabuk-ic"><strong id="ozet-ortalama">0</strong><span data-i18n="ozetOrtalama">Ücretli mekan ortalaması</span></div></div>
+    </div>
+
+    <div class="tablo-ust reveal">
+      <input class="arama" id="tablo-ara" type="search" data-i18n-ph="ara" data-i18n-aria="araEtiket">
+      <p class="tablo-not" data-i18n="tabloNot"></p>
+    </div>
+
+    <div class="kabuk tablo-kabuk reveal">
+      <div class="kabuk-ic">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col" data-sutun="ad"><button type="button" data-sirala="ad" data-i18n="th_mekan">Mekan</button></th>
+              <th scope="col" data-sutun="kategori"><button type="button" data-sirala="kategori" data-i18n="th_kategori">Kategori</button></th>
+              <th scope="col" data-sutun="ilce"><button type="button" data-sirala="ilce" data-i18n="th_ilce">İlçe</button></th>
+              <th scope="col" data-sutun="ucret"><button type="button" data-sirala="ucret" data-i18n="th_ucret">Ücret</button></th>
+              <th scope="col" data-i18n="th_saat">Ziyaret saatleri</th>
+              <th scope="col" data-i18n="th_sure">Süre</th>
+            </tr>
+          </thead>
+          <!-- Her satır bir mekândır. Arama veya sıralama değişince app.js yalnızca bu bölümdeki satırları yeniler. -->
+          <tbody id="tablo-govde"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <footer class="alt-bilgi">
+    <div class="kap">
+      <span data-i18n="footerHak">Şehir Gezi Rehberi - Malatya</span>
+      <span data-i18n="footerNot"></span>
+    </div>
+  </footer>
+
+  <script src="js/veri.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="title_liste">Malatya - Şehir Gezi Rehberi</title>
+  <meta name="description" content="Malatya şehir gezi rehberi: gezilecek yerler, detaylar, ücretler ve saatler.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="liste">
+
+  <header class="nav-kap">
+    <nav class="nav" aria-label="Menü">
+      <a class="logo" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12.6 6.6 17.4 11.4 24 12 17.4 12.6 12.6 17.4 12 24 11.4 17.4 6.6 12.6 0 12 6.6 11.4 11.4 6.6 12 0Z"/></svg>MALATYA</a>
+      <ul class="nav-linkler" id="menu">
+        <li><a href="index.html" aria-current="page" data-i18n="navListe">Gezilecek Yerler</a></li>
+        <li><a href="oneri.html" data-i18n="navForm">Mekan Öner</a></li>
+        <li><a href="tablo.html" data-i18n="navTablo">Ücretler & Saatler</a></li>
+      </ul>
+      <div class="dil-sec" role="group" aria-label="Dil / Language">
+        <button type="button" data-dil="tr">TR</button>
+        <button type="button" data-dil="en">EN</button>
+      </div>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" data-i18n-aria="menu"><span></span><span></span></button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-zemin"><img src="images/aslantepe.jpg" alt="" fetchpriority="high"></div>
+      <div class="kap hero-ic">
+        <div>
+          <p class="hero-ust giris-anim" data-i18n="heroEyebrow">Fırat'ın kıyısında kadim bir şehir</p>
+          <h1 class="giris-anim" style="--gecikme:120ms">Malatya<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12.6 6.6 17.4 11.4 24 12 17.4 12.6 12.6 17.4 12 24 11.4 17.4 6.6 12.6 0 12 6.6 11.4 11.4 6.6 12 0Z"/></svg></h1>
+          <p class="hero-alt giris-anim" style="--gecikme:240ms" data-i18n="heroAlt">Kayısının, höyüklerin ve kanyonların şehri</p>
+          <a class="buton giris-anim" style="--gecikme:360ms" href="#mekanlar"><span data-i18n="heroBtn">Keşfetmeye başla</span><span class="ok-yuvarlak"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+        </div>
+
+        <aside class="hero-yan giris-anim" style="--gecikme:500ms">
+          <div class="istatistik"><strong>6.000</strong><span data-i18n="stat1">yıllık geçmiş</span></div>
+          <div class="istatistik"><strong>2021</strong><span data-i18n="stat2">UNESCO mirası</span></div>
+          <div class="istatistik"><strong id="mekan-sayisi">10</strong><span data-i18n="stat3">seçilmiş durak</span></div>
+          <div>
+            <div class="kabuk"><img src="images/hero.jpg" alt="Malatya kayısı heykeli"></div>
+            <p data-i18n="heroKart">Dünyanın kayısı başkenti</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="bolum kap" id="mekanlar">
+      <div class="bolum-baslik reveal">
+        <span class="etiket" data-i18n="listeEtiket">Gezilecek yerler</span>
+        <h2 data-i18n="listeBaslik">Malatya'da görülmesi gereken duraklar</h2>
+        <p data-i18n="listeAciklama"></p>
+      </div>
+      <!-- JavaScript buraya kategori düğmelerini, hemen altına da seçilen kategoriye ait kartları ekler. -->
+      <div class="filtreler" id="filtreler" role="group" data-i18n-aria="filtre"></div>
+      <div class="izgara" id="mekan-listesi"></div>
+    </section>
+  </main>
+
+  <footer class="alt-bilgi">
+    <div class="kap">
+      <span data-i18n="footerHak">Şehir Gezi Rehberi - Malatya</span>
+      <span data-i18n="footerNot"></span>
+    </div>
+  </footer>
+
+  <!-- Önce mekân bilgileri yüklenir, ardından app.js bu bilgilerle sayfayı hazırlar. -->
+  <script src="js/veri.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

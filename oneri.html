@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="title_form">Mekan Öner - Malatya</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="form">
+
+  <header class="nav-kap">
+    <nav class="nav" aria-label="Menü">
+      <a class="logo" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12.6 6.6 17.4 11.4 24 12 17.4 12.6 12.6 17.4 12 24 11.4 17.4 6.6 12.6 0 12 6.6 11.4 11.4 6.6 12 0Z"/></svg>MALATYA</a>
+      <ul class="nav-linkler" id="menu">
+        <li><a href="index.html" data-i18n="navListe">Gezilecek Yerler</a></li>
+        <li><a href="oneri.html" aria-current="page" data-i18n="navForm">Mekan Öner</a></li>
+        <li><a href="tablo.html" data-i18n="navTablo">Ücretler & Saatler</a></li>
+      </ul>
+      <div class="dil-sec" role="group" aria-label="Dil / Language">
+        <button type="button" data-dil="tr">TR</button>
+        <button type="button" data-dil="en">EN</button>
+      </div>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" data-i18n-aria="menu"><span></span><span></span></button>
+    </nav>
+  </header>
+
+  <main class="bolum kap">
+    <div class="bolum-baslik reveal" style="margin-top:2rem">
+      <span class="etiket" data-i18n="formEtiket">Mekan önerme formu</span>
+      <h1 data-i18n="formBaslik">Bildiğiniz bir güzelliği paylaşın</h1>
+      <p data-i18n="formAciklama"></p>
+    </div>
+
+    <div class="form-izgara">
+      <div class="kabuk reveal">
+        <!-- novalidate ile doğrulamayı app.js üstlenir. Böylece her uyarı ilgili alanın altında, seçilen dilde görünür. -->
+        <form class="kabuk-ic" id="oneri-formu" novalidate>
+          <p class="ilgili-mekan" id="ilgili-mekan" hidden></p>
+
+          <div class="alanlar">
+            <div class="alan">
+              <label for="ad" data-i18n="f_ad">Ad Soyad *</label>
+              <input id="ad" name="ad" type="text" autocomplete="name" aria-describedby="hata-ad">
+              <span class="hata-mesaj" id="hata-ad" aria-live="polite"></span>
+            </div>
+            <div class="alan">
+              <label for="eposta" data-i18n="f_eposta">E-posta *</label>
+              <input id="eposta" name="eposta" type="email" autocomplete="email" aria-describedby="hata-eposta">
+              <span class="hata-mesaj" id="hata-eposta" aria-live="polite"></span>
+            </div>
+            <div class="alan">
+              <label for="mekan" data-i18n="f_mekan">Mekan adı *</label>
+              <input id="mekan" name="mekan" type="text" aria-describedby="hata-mekan">
+              <span class="hata-mesaj" id="hata-mekan" aria-live="polite"></span>
+            </div>
+            <div class="alan">
+              <label for="ilce" data-i18n="f_ilce">İlçe *</label>
+              <select id="ilce" name="ilce" aria-describedby="hata-ilce">
+                <option value="" data-i18n="f_ilceSec">İlçe seçin</option>
+              </select>
+              <span class="hata-mesaj" id="hata-ilce" aria-live="polite"></span>
+            </div>
+
+            <fieldset class="alan tam" aria-describedby="hata-kategori">
+              <legend data-i18n="f_kategori">Kategori *</legend>
+              <div class="radyolar">
+                <input type="radio" id="k-tarih" name="kategori" value="tarih"><label for="k-tarih" data-i18n="kat_tarih">Tarih</label>
+                <input type="radio" id="k-doga" name="kategori" value="doga"><label for="k-doga" data-i18n="kat_doga">Doğa</label>
+                <input type="radio" id="k-inanc" name="kategori" value="inanc"><label for="k-inanc" data-i18n="kat_inanc">İnanç</label>
+                <input type="radio" id="k-kultur" name="kategori" value="kultur"><label for="k-kultur" data-i18n="kat_kultur">Kültür</label>
+              </div>
+              <span class="hata-mesaj" id="hata-kategori" aria-live="polite"></span>
+            </fieldset>
+
+            <div class="alan">
+              <label for="tarih" data-i18n="f_tarih">Ziyaret tarihi</label>
+              <input id="tarih" name="tarih" type="date" aria-describedby="hata-tarih">
+              <span class="hata-mesaj" id="hata-tarih" aria-live="polite"></span>
+            </div>
+            <div class="alan">
+              <label for="puan" data-i18n="f_puan">Puanınız</label>
+              <select id="puan" name="puan">
+                <option value="5">★★★★★</option>
+                <option value="4">★★★★</option>
+                <option value="3">★★★</option>
+                <option value="2">★★</option>
+                <option value="1">★</option>
+              </select>
+            </div>
+
+            <div class="alan tam">
+              <label for="mesaj" data-i18n="f_mesaj">Öneriniz *</label>
+              <textarea id="mesaj" name="mesaj" maxlength="500" data-i18n-ph="f_mesajPh" aria-describedby="hata-mesaj mesaj-sayac"></textarea>
+              <span class="hata-mesaj" id="hata-mesaj" aria-live="polite"></span>
+              <span class="sayac" id="mesaj-sayac"></span>
+            </div>
+
+            <div class="alan tam">
+              <label class="onay"><input type="checkbox" name="onay" aria-describedby="hata-onay"><span data-i18n="f_onay"></span></label>
+              <span class="hata-mesaj" id="hata-onay" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <div class="form-alt">
+            <button class="buton dolu" type="submit"><span data-i18n="f_gonder">Öneriyi gönder</span><span class="ok-yuvarlak"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+            <p class="form-durum" id="form-durum" role="status"></p>
+          </div>
+        </form>
+      </div>
+
+      <aside class="kabuk oneriler reveal" style="--gecikme:120ms">
+        <div class="kabuk-ic">
+          <h2 data-i18n="oneriListe">Gönderilen öneriler</h2>
+          <!-- Bu tarayıcıda kaydedilen öneriler en yeniden en eskiye doğru burada gösterilir. -->
+          <ul class="oneri-listesi" id="oneri-listesi"></ul>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="alt-bilgi">
+    <div class="kap">
+      <span data-i18n="footerHak">Şehir Gezi Rehberi - Malatya</span>
+      <span data-i18n="footerNot"></span>
+    </div>
+  </footer>
+
+  <script src="js/veri.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
